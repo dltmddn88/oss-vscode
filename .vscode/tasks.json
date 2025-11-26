@@ -1,0 +1,68 @@
+{
+"version": "2.0.0",
+"runner": "terminal",
+"type": "shell",
+"echoCommand": true,
+"presentation": {
+"reveal": "always"
+},
+"tasks": [
+// C++ compile (g++ 사용)
+{
+"label": "save and compile for C++",
+"command": "/usr/bin/g++",
+"args": [
+"${file}",
+"-o",
+"${fileDirname}/${fileBasenameNoExtension}"
+],
+"group": "build",
+"problemMatcher": {
+"fileLocation": [
+"relative",
+"${workspaceRoot}"
+],
+"pattern": {
+"regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+"file": 1,
+"line": 2,
+"column": 3,
+"severity": 4,
+"message": 5
+}
+}
+},
+// C compile (gcc 사용 - 보통 C는 gcc로 컴파일합니다)
+{
+"label": "save and compile for C",
+"command": "/usr/bin/gcc",
+"args": [
+"${file}",
+"-o",
+"${fileDirname}/${fileBasenameNoExtension}"
+],
+"group": "build",
+"problemMatcher": {
+"fileLocation": [
+"relative",
+"${workspaceRoot}"
+],
+"pattern": {
+"regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+"file": 1,
+"line": 2,
+"column": 3,
+"severity": 4,
+"message": 5
+}
+}
+},
+// binary execution (실행)
+{
+"label": "execute",
+"command": "${fileDirname}/${fileBasenameNoExtension}",
+"group": "test",
+"args": []
+}
+]
+}
